@@ -60,8 +60,12 @@ function readWavMetrics(path: string) {
 }
 
 describe('question bank local audio catalog', () => {
-  it('preserves the original ten audio keys while extending coverage to the current question bank', () => {
-    expect(questionBankLocalAudioEntries.slice(0, 10).map((item) => item.text)).toEqual(batchOneTexts);
+  it('retains both pronunciations of the original ten words when a word moves into the textbook pool', () => {
+    for (const word of batchOneTexts) {
+      const catalog = word === 'catch' ? 'words' : 'question-bank';
+      expect(fetchLocalUsAudioUrl(word) ?? fetchLocalQuestionBankAudioUrl(word)).toBe(`/audio/${catalog}/us/${word}.wav`);
+      expect(fetchLocalUsSlowAudioUrl(word) ?? fetchLocalQuestionBankAudioUrl(word, 0.75)).toBe(`/audio/${catalog}/us-slow/${word}.wav`);
+    }
     expect(new Set(questionBankLocalAudioEntries.map((item) => item.normal)).size).toBe(questionBankLocalAudioEntries.length);
   });
 

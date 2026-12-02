@@ -6,7 +6,7 @@ import { Card } from '../components/Card';
 import { ExampleSentences } from '../components/ExampleSentences';
 import { SpellingReview } from '../components/SpellingReview';
 import { DAILY_LEARNING_QUESTION_ID_BASE } from '../data/dailyLearningQuestions';
-import { dictationWords, type DictationWord } from '../data/dictationWords';
+import type { DictationWord } from '../data/dictationWords';
 import { questionBank } from '../data/loadQuestionBank';
 import {
   fetchUsPhonetic,
@@ -37,6 +37,7 @@ import { buildSpellingFeedback } from '../lib/spellingFeedback';
 import { getStarCount } from '../lib/starRewards';
 import { isRevealGuardActive, isSubmitEnter, revealAnswerActions } from '../lib/answerReview';
 import { recordCompletedTraining } from '../lib/learningRecords';
+import { getDailyReviewWords } from '../lib/dailyReview';
 
 type DictationStep =
   | {
@@ -57,7 +58,7 @@ type DictationStep =
       mask: string;
     };
 
-type DictationAnswer = DictationAnswerRecord;
+type DictationAnswer = DictationAnswerRecord & { questionId: number };
 
 function shuffleArray<T>(items: T[]): T[] {
   const next = [...items];
@@ -76,7 +77,7 @@ function buildMask(word: string): string {
 }
 
 function buildSteps(words: DictationWord[]): DictationStep[] {
-  const meanings = words.map((item) => item.meaning);
+  const meanings = [...new Set(words.map((item) => item.meaning))];
 
   const studySteps: DictationStep[] = words.map((word) => ({
     id: `study-${word.id}`,
@@ -105,13 +106,13 @@ function buildSteps(words: DictationWord[]): DictationStep[] {
 }
 
 function getStageLabel(step: DictationStep): string {
-  if (step.type === 'study') return '第 1 轮 · 认识单词';
+  if (step.type === 'study') return '第 1 轮 · 复习单词';
   if (step.type === 'listenChoose') return '第 2 轮 · 听音辨义';
   return '第 3 轮 · 听音拼写';
 }
 
 export function DictationPage() {
-  const [steps, setSteps] = useState<DictationStep[]>(() => buildSteps(dictationWords));
+  const [steps, setSteps] = useState<DictationStep[]>(() => buildSteps(getDailyReviewWords()));
   const [stepIndex, setStepIndex] = useState(0);
   const [selectedMeaning, setSelectedMeaning] = useState<string | null>(null);
   const [spellingInput, setSpellingInput] = useState('');
@@ -135,7 +136,8 @@ export function DictationPage() {
 
   const currentStep = stepIndex < steps.length ? steps[stepIndex] : null;
   const speechRecognitionSupported = isSpeechRecognitionSupported();
-  const quizTotal = steps.filter((step) => step.type !== 'study').length;
+  const roundWordCount = steps.filter((step) => step.type === 'study').length;
+  const quizTotal = steps.length - roundWordCount;
   const isCompleted = currentStep === null;
   const starCount = getStarCount(loadState());
 
@@ -279,7 +281,6 @@ export function DictationPage() {
 
     const finishedAt = roundCompletedAt ?? new Date().toISOString();
     const state = loadState();
-    const wordIds = new Map(dictationWords.map((word) => [word.word, DAILY_LEARNING_QUESTION_ID_BASE + word.id]));
     const nextState = recordCompletedTraining(state, {
       source: 'dictation',
       id: roundHistoryId,
@@ -289,16 +290,12 @@ export function DictationPage() {
       startedAt: roundStartedAt,
       finishedAt,
       questionTotal: quizTotal,
-      answers: answers.map((answer) => {
-        const questionId = wordIds.get(answer.word);
-        if (questionId === undefined) throw new Error(`听写单词未关联题库：${answer.word}`);
-        return {
-          questionId,
-          isCorrect: answer.isCorrect,
-          answeredAt: answer.answeredAt ?? finishedAt,
-          kind: answer.type === 'listenChoose' ? 'meaning' : 'spelling',
-        };
-      }),
+      answers: answers.map((answer) => ({
+        questionId: answer.questionId,
+        isCorrect: answer.isCorrect,
+        answeredAt: answer.answeredAt ?? finishedAt,
+        kind: answer.type === 'listenChoose' ? 'meaning' : 'spelling',
+      })),
     });
     const nextHistoryEntry = createDictationHistoryEntry(answers, finishedAt, roundHistoryId);
     const existingHistory = nextState.dictationHistory.filter((item) => item.id !== nextHistoryEntry.id);
@@ -338,7 +335,7 @@ export function DictationPage() {
     resetStepUi();
     setAnswers([]);
     setStepIndex(0);
-    setSteps(buildSteps(dictationWords));
+    setSteps(buildSteps(getDailyReviewWords()));
   };
 
   const submitStep = () => {
@@ -365,6 +362,7 @@ export function DictationPage() {
         ...previous,
         {
           stepId: currentStep.id,
+          questionId: DAILY_LEARNING_QUESTION_ID_BASE + currentStep.word.id,
           type: currentStep.type,
           word: currentStep.word.word,
           meaning: currentStep.word.meaning,
@@ -394,6 +392,7 @@ export function DictationPage() {
       ...previous,
       {
         stepId: currentStep.id,
+        questionId: DAILY_LEARNING_QUESTION_ID_BASE + currentStep.word.id,
         type: currentStep.type,
         word: currentStep.word.word,
         meaning: currentStep.word.meaning,
@@ -431,6 +430,7 @@ export function DictationPage() {
       ...previous,
       {
         stepId: currentStep.id,
+        questionId: DAILY_LEARNING_QUESTION_ID_BASE + currentStep.word.id,
         type: currentStep.type,
         word: currentStep.word.word,
         meaning: currentStep.word.meaning,
@@ -472,17 +472,17 @@ export function DictationPage() {
           <h1>听写单词学习</h1>
           <p className="page-lead">这一轮已经完成，下面先看本轮结果，再决定要不要马上复练一遍。</p>
           <div className="badge-row">
-            <span className="info-pill">本轮 {dictationWords.length} 个词</span>
+            <span className="info-pill">本轮 {roundWordCount} 个词</span>
             <span className="info-pill">测验 {quizTotal} 题</span>
             <span className="info-pill">正确率 {percent}%</span>
           </div>
         </section>
 
-        <Card className="card-tone-blue" title="本轮完成" subtitle={`已经完成这 ${dictationWords.length} 个单词的认识、辨义和听写。`}>
+        <Card className="card-tone-blue" title="本轮完成" subtitle={`已经完成这 ${roundWordCount} 个单词的复习、辨义和听写。`}>
           <div className="stats-grid">
             <div className="stat-card stat-card-white">
               <span className="stat-label">学习单词</span>
-              <strong className="stat-value">{dictationWords.length} 个</strong>
+              <strong className="stat-value">{roundWordCount} 个</strong>
             </div>
             <div className="stat-card stat-card-white">
               <span className="stat-label">测验题数</span>
@@ -528,7 +528,7 @@ export function DictationPage() {
           </Card>
         ) : (
           <Card className="card-tone-mint" title="表现很好" subtitle="这一轮没有做错，可以稍后再练一遍巩固记忆。">
-            <p>这 {dictationWords.length} 个词本轮全部答对了，稍后再复习巩固。</p>
+            <p>这 {roundWordCount} 个词本轮全部答对了，稍后再复习巩固。</p>
           </Card>
         )}
 
@@ -587,8 +587,8 @@ export function DictationPage() {
   const showSpellingReview = isSpellStep && currentAnswer !== undefined && !currentAnswer.isCorrect;
   // After a wrong or skipped spelling the child copies the correct word once; "跳过" keeps nobody stuck.
   const needsSpellingCopy = showSpellingReview && !spellingCopied;
-  const displayProgressCurrent = (stepIndex % dictationWords.length) + 1;
-  const displayProgressTotal = dictationWords.length;
+  const displayProgressCurrent = (stepIndex % roundWordCount) + 1;
+  const displayProgressTotal = roundWordCount;
   const currentProgress = Math.round((displayProgressCurrent / displayProgressTotal) * 100);
   const meaningLine = `${currentStep.word.partOfSpeech ? `${currentStep.word.partOfSpeech} ` : '释义：'}${currentStep.word.meaning}`;
   const shouldShowMeaningLine = shouldShowDictationMeaningLine(currentStep.type, hasSubmittedCurrentStep);
@@ -652,7 +652,7 @@ export function DictationPage() {
       </section>
 
       <section className="lesson-word-card">
-        <span className="lesson-new-chip">{isStudyStep ? '新词' : isChooseStep ? '辨义' : '拼写'}</span>
+        <span className="lesson-new-chip">{isStudyStep ? '复习' : isChooseStep ? '辨义' : '拼写'}</span>
         <p className="lesson-stage">{getStageLabel(currentStep)}</p>
         <h1 className={isSpellStep && !hasSubmittedCurrentStep ? 'lesson-spell-title' : undefined} style={wordTitleStyle}>
           {wordCardTitle}

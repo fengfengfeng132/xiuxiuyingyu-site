@@ -22,6 +22,14 @@ afterEach(() => {
 });
 
 describe('learning entry statistics', () => {
+  it('shows today’s word count and the full review pool at both entry points', () => {
+    for (const page of [<HomePage />, <ModeHubPage />]) {
+      const html = renderToStaticMarkup(<MemoryRouter>{page}</MemoryRouter>);
+      expect(html).toContain('今日 10 词 · 共 60 词');
+      expect(html).toContain('今日课本复习');
+    }
+  });
+
   it('shows a genuine empty state instead of demonstration progress and weak words', () => {
     const html = renderToStaticMarkup(<MemoryRouter><HomePage /></MemoryRouter>);
     expect(html).toContain('暂无数据');

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { WeeklyReviewEntry } from '../components/WeeklyReviewEntry';
-import { dictationWords } from '../data/dictationWords';
+import { dailyReviewDescription } from '../lib/dailyReview';
 import { questionBank } from '../data/loadQuestionBank';
 import { getStarCount } from '../lib/starRewards';
 import { loadState, startSession } from '../lib/storage';
@@ -20,7 +20,7 @@ interface ModeCard {
 const modeCards: ModeCard[] = [
   {
     title: '听写单词',
-    desc: `今日 ${dictationWords.length} 词`,
+    desc: dailyReviewDescription,
     action: '开始学习',
     tone: 'blue',
     icon: '/images/ui-ipad/headset.png',
@@ -92,15 +92,15 @@ export function ModeHubPage() {
   const starCount = getStarCount(state);
   const routeSteps = [
     {
-      title: '今日 10 分钟',
-      desc: '坚持学习',
+      title: '今日课本复习',
+      desc: '和今天的听写练同一组词',
       meta: `${statistics.todayMinutes}/${DAILY_MINUTE_GOAL} 分钟`,
       icon: '/images/ui-ipad/clock.png',
       query: 'mode=all&train=today10',
     },
     {
-      title: '每日 10 题',
-      desc: '复习之前学过的词',
+      title: '错词巩固 10 题',
+      desc: '错词优先，穿插旧词',
       meta: `${statistics.todayDailyAnswered}/${DAILY_QUESTION_GOAL} 题`,
       icon: '/images/ui-ipad/review-book.png',
       query: 'mode=all&train=daily20',

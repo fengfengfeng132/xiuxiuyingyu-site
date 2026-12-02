@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { dictationWords } from '../data/dictationWords';
+import { dailyReviewDescription } from '../lib/dailyReview';
 import { questionBank } from '../data/loadQuestionBank';
 import { loadState, startSession } from '../lib/storage';
 import { DAILY_MINUTE_GOAL, getLearningStatistics } from '../lib/learningStats';
@@ -24,19 +24,6 @@ export function HomePage() {
   const pendingWrongCount = state.wrongBook.filter((x) => !x.mastered).length;
   const pendingReviewCount = state.reviewTasks.filter((x) => !x.completed).length;
   const dueReviewCount = state.reviewTasks.filter((x) => !x.completed && isDueTodayOrEarlier(x.dueAt)).length;
-
-  const todayMission =
-    dueReviewCount > 0 || pendingWrongCount > 0
-      ? {
-          query: 'mode=all&train=wrongFirst',
-          title: '错题修复任务',
-          desc: `优先练习错题和到期复习（当前到期：${dueReviewCount}）`,
-        }
-      : {
-          query: 'mode=all&train=today10',
-          title: '今日 10 分钟任务',
-          desc: '10 个每日听写词，保持每天稳步学习。',
-        };
 
   const beginLearning = (query: string) => {
     startSession();
@@ -92,7 +79,7 @@ export function HomePage() {
           <img className="feature-image feature-image-headset" src="/images/ui-ipad/headset.png" alt="" aria-hidden="true" />
           <span>
             <strong>听写单词</strong>
-            <em>今日 {dictationWords.length} 个单词</em>
+            <em>{dailyReviewDescription}</em>
           </span>
           <b>开始学习</b>
         </Link>
@@ -141,8 +128,8 @@ export function HomePage() {
       <details className="reference-more-modes">
         <summary>更多训练模式</summary>
         <div className="reference-mode-grid">
-          <Button variant="secondary" onClick={() => beginLearning(todayMission.query)}>
-            {todayMission.title}
+          <Button variant="secondary" onClick={() => beginLearning('mode=all&train=today10')}>
+            今日课本复习
           </Button>
           <Button variant="secondary" onClick={() => beginLearning('mode=all')}>
             完整练习
@@ -166,8 +153,7 @@ export function HomePage() {
             错题优先
           </Button>
         </div>
-        <p>{todayMission.desc}</p>
-        <p>待复习任务：{pendingReviewCount}</p>
+        <p>待复习任务：{pendingReviewCount}，其中已到期 {dueReviewCount} 项</p>
       </details>
     </main>
   );

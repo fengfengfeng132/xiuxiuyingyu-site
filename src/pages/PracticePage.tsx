@@ -24,7 +24,8 @@ import {
   isSpeechRecognitionSupported,
   recognizeSpeechOnce,
 } from '../lib/speechAssessment';
-import { pickDailyQuestions, pickPracticeSessionQuestions } from '../lib/practiceUtils';
+import { getDailyReviewQuestions } from '../lib/dailyReview';
+import { pickDailyQuestions, pickPracticeSessionQuestions, PRACTICE_SESSION_QUESTION_COUNT } from '../lib/practiceUtils';
 import { getSavedExampleReview } from '../lib/practiceExampleReview';
 import {
   buildTranslationQuestion,
@@ -40,7 +41,7 @@ import { buildDialogueFillQuestion } from '../lib/dialogueFill';
 import { stableShuffle } from '../lib/stableOptions';
 import { getLegacyPracticeQuestionIds, getSavedPracticeQuestionIds } from '../lib/practiceSession';
 import { getPendingReviewQuestionIds } from '../lib/reviewProgress';
-import { pickLeastRecentlyReviewed, selectReviewQuestions, type ReviewKind } from '../lib/reviewSelection';
+import { selectReviewQuestions, type ReviewKind } from '../lib/reviewSelection';
 import { finishPracticeRound, isPracticeRoundFullyAnswered } from '../lib/practiceRound';
 import { createSession, loadState, saveState } from '../lib/storage';
 import { playCorrectAnswerTone, playWrongAnswerTone, updateWrongBookForQuestion } from '../lib/studyFeedback';
@@ -89,8 +90,8 @@ const TRAIN_TITLE_MAP: Record<string, string> = {
   dialogueFill: '对话填空',
   qaMatch: '问答匹配',
   person: '人称转换',
-  daily20: '每日10题',
-  today10: '今日10分钟',
+  daily20: '错词巩固',
+  today10: '今日课本复习',
   level10: '等级10题',
   spaced: '间隔复习',
   weekly: '一周再背',
@@ -115,24 +116,6 @@ function pickUsVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | nul
     }) ??
     null
   );
-}
-
-function pickDailyLearningSet(bank: Question[], count: number, state: AppState, now: Date): Question[] {
-  const preferredBank = bank.filter((item) => item.tags.includes(DAILY_DICTATION_TAG));
-  if (!preferredBank.length) {
-    return pickDailyQuestions(bank, count);
-  }
-
-  // Words practiced longest ago come first, so a lesson with more than ten words is covered within a few rounds.
-  const preferredQuestions = pickLeastRecentlyReviewed(preferredBank, state, { now, count });
-  if (preferredQuestions.length >= count) {
-    return preferredQuestions;
-  }
-
-  const pickedIds = new Set(preferredQuestions.map((item) => item.id));
-  const fallbackBank = bank.filter((item) => !pickedIds.has(item.id));
-  const fallback = pickDailyQuestions(fallbackBank, count - preferredQuestions.length);
-  return [...preferredQuestions, ...fallback];
 }
 
 function shuffleArray<T>(arr: T[]): T[] {
@@ -227,6 +210,7 @@ export function PracticePage() {
   const mode = (searchParams.get('mode') || 'all') as 'all' | 'vocab' | 'dialogue';
   const train = (searchParams.get('train') || 'normal') as TrainMode;
   const reviewTaskId = train === 'spaced' ? searchParams.get('task') || undefined : undefined;
+  const reviewKind = REVIEW_KINDS[train];
 
   const [selectionNow] = useState(() => new Date());
   const [questionFlow, setQuestionFlow] = useState<number[]>([]);
@@ -276,13 +260,14 @@ export function PracticePage() {
       bank = savedIds.map((id) => questionsById.get(id)!);
     }
 
-    const reviewKind = REVIEW_KINDS[train];
     if (reviewKind) {
       return savedIds ? bank : selectReviewQuestions(bank, stateSnapshot, { kind: reviewKind, now: selectionNow });
     }
 
     if (train === 'today10' && !savedIds) {
-      bank = pickDailyLearningSet(bank, 10, stateSnapshot, selectionNow);
+      return mode === 'dialogue'
+        ? pickDailyQuestions(bank, PRACTICE_SESSION_QUESTION_COUNT, selectionNow)
+        : getDailyReviewQuestions(selectionNow);
     }
 
     if (train === 'level10' && !savedIds) {
@@ -363,7 +348,7 @@ export function PracticePage() {
     }
 
     return savedIds ? bank : pickPracticeSessionQuestions(bank);
-  }, [mode, train, reviewTaskId, selectionNow]);
+  }, [mode, train, reviewTaskId, reviewKind, selectionNow]);
 
   const reviewFocusCount = useMemo(() => {
     const wrongIds = new Set(loadState().wrongBook.filter((item) => !item.mastered).map((item) => item.questionId));
@@ -616,7 +601,7 @@ export function PracticePage() {
           返回首页
         </Link>
         <p>{reviewTaskId ? '这项任务已完成、尚未到期，或暂无可复习内容。' : train === 'weekly' || train === 'spaced' ? '暂时没有可复习的旧词，先完成一轮单词学习吧。' : '当前模式暂无可练习内容。'}</p>
-        {REVIEW_KINDS[train] ? <Link to="/review">查看复习安排</Link> : null}
+        {reviewKind ? <Link to="/review">查看复习安排</Link> : null}
       </main>
     );
   }
@@ -892,13 +877,13 @@ export function PracticePage() {
         </p>
         <div className="badge-row">
           <span className="info-pill">共 {totalCount} 题</span>
-          {REVIEW_KINDS[train] ? <span className="info-pill">本轮包含 {reviewFocusCount} 个待巩固错词</span> : null}
+          {reviewKind ? <span className="info-pill">本轮包含 {reviewFocusCount} 个待巩固错词</span> : null}
           <span className="info-pill">连续答对 {streak} 题</span>
           <span className={`info-pill ${speechRecognitionSupported ? '' : 'info-pill-warn'}`}>
             {speechRecognitionSupported ? '支持跟读判定' : '当前浏览器不支持跟读'}
           </span>
         </div>
-        {REVIEW_KINDS[train] ? (
+        {reviewKind ? (
           <p className="field-note">{reviewTaskId ? '完成本轮后，答对的词会计入这项到期任务的进度。' : train === 'wrongFirst' ? '优先练习尚未掌握的错题，错题不足时穿插旧词巩固。' : '错词充足时，每 10 题约 7 题优先复习错词，其余旧词穿插巩固。'}答对会降低后续复习优先级，反复出错的词会优先再练。</p>
         ) : null}
         <img className="practice-hero-illustration" src="/images/ui-ipad/hero-child-rabbit.png" alt="" aria-hidden="true" />

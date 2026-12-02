@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pickLeastRecentlyReviewed, selectReviewQuestions, type ReviewKind } from '../src/lib/reviewSelection';
+import { selectReviewQuestions, type ReviewKind } from '../src/lib/reviewSelection';
 import type { LearningRecords, Question, QuestionLearningRecord, ReviewTask, StudySession, WrongItem } from '../src/types/schema';
 
 type ReviewState = Parameters<typeof selectReviewQuestions>[1];
@@ -64,6 +64,12 @@ function deepFreeze<T>(value: T): T {
 }
 
 describe('review selection', () => {
+  it('treats textbook revision words as previously learned even on a new device', () => {
+    const textbook = { ...question(1, false), tags: ['vocab', 'textbook-review'] };
+    const unseen = question(2, false);
+    expect(ids(selectReviewQuestions([textbook, unseen], state(), { kind: 'weekly', now: NOW }))).toEqual([1]);
+  });
+
   it.each<ReviewKind>(['daily', 'weekly', 'wrongFirst', 'spaced'])('always includes the sole wrong word in an 18-question %s pool', (kind) => {
     const snapshot = state({ wrongBook: [wrong(1)], reviewTasks: [task([1])] });
     const selected = selectReviewQuestions(bank(18), snapshot, { kind, now: NOW });
@@ -374,45 +380,5 @@ describe('review selection', () => {
       const order = ids(selectReviewQuestions(bank(12), snapshot, { kind: 'weekly', now: new Date(`${day}T09:00:00+08:00`) }));
       expect(order.slice(0, 2)).toEqual([4, 9]);
     });
-  });
-});
-
-describe('least recently reviewed pick', () => {
-  it('covers a 17-word lesson in two rounds of ten', () => {
-    const lesson = bank(17, false);
-    const first = ids(pickLeastRecentlyReviewed(lesson, state(), { now: NOW }));
-    const afterFirstRound = state({
-      learningRecords: records(first.map((id, index) => reviewed(id, `2026-11-12T10:0${index}:00+08:00`))),
-    });
-    const second = ids(pickLeastRecentlyReviewed(lesson, afterFirstRound, { now: NOW }));
-
-    expect(first).toHaveLength(10);
-    expect(second).toHaveLength(10);
-    expect(new Set([...first, ...second]).size).toBe(17);
-    // The three repeats are the ones answered earliest in the first round.
-    expect(sorted(second.filter((id) => first.includes(id)))).toEqual(sorted(first.slice(0, 3)));
-  });
-
-  it('presents the same lesson words in a different order on another day', () => {
-    const lesson = bank(10, false);
-    const monday = ids(pickLeastRecentlyReviewed(lesson, state(), { now: new Date('2026-11-16T09:00:00+08:00') }));
-    const tuesday = ids(pickLeastRecentlyReviewed(lesson, state(), { now: new Date('2026-11-17T09:00:00+08:00') }));
-
-    expect(ids(pickLeastRecentlyReviewed(lesson, state(), { now: new Date('2026-11-16T20:00:00+08:00') }))).toEqual(monday);
-    expect(sorted(tuesday)).toEqual(sorted(monday));
-    expect(tuesday).not.toEqual(monday);
-  });
-
-  it('counts answers of the round in progress, deduplicates IDs and does not mutate frozen inputs', () => {
-    const lesson = [...bank(12, false), question(1, false)];
-    const snapshot = state({ learningRecords: records([]), activeSession: session('in-progress', 1, true) });
-    deepFreeze(lesson);
-    deepFreeze(snapshot);
-    const picked = ids(pickLeastRecentlyReviewed(lesson, snapshot, { now: NOW, count: 11 }));
-
-    expect(picked).toHaveLength(11);
-    expect(new Set(picked).size).toBe(11);
-    expect(picked).not.toContain(1);
-    expect(pickLeastRecentlyReviewed(lesson, snapshot, { now: NOW, count: 0 })).toEqual([]);
   });
 });

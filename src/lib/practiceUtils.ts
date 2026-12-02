@@ -7,6 +7,11 @@ export function getLocalDaySeed(date: Date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+/** Calendar days stay consecutive across daylight-saving changes. */
+export function getLocalDayNumber(date: Date): number {
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000;
+}
+
 export function pickDailyQuestions(bank: Question[], count: number, date: Date = new Date()): Question[] {
   const daySeed = getLocalDaySeed(date);
   const seedCode = daySeed.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);

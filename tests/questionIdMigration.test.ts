@@ -56,6 +56,9 @@ describe('question ID migration', () => {
     expect(questionBank.find((question) => question.id === questionIdAliases.get(73))?.prompt).toBe('baby');
     expect(questionIdAliases.has(9001)).toBe(false);
     expect(questionBank.find((question) => question.id === 9001)?.prompt).toBe('am');
+    expect(questionIdAliases.get(10)).toBe(9506); // catch
+    expect(questionIdAliases.get(24)).toBe(9509); // thin
+    expect(questionIdAliases.get(79)).toBe(9401); // big
   });
 
   it('migrates the original home question into Unit 3 while retaining the archived Unit 2 question IDs', () => {

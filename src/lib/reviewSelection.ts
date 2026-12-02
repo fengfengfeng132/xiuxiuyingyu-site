@@ -1,5 +1,5 @@
 import type { AppState, Question, StudySession, WrongItem } from '../types/schema';
-import { getLocalDaySeed, pickDailyQuestions, PRACTICE_SESSION_QUESTION_COUNT } from './practiceUtils';
+import { getLocalDayNumber, getLocalDaySeed, pickDailyQuestions, PRACTICE_SESSION_QUESTION_COUNT } from './practiceUtils';
 import { getPendingReviewQuestionIds } from './reviewProgress';
 import { findHistoryQuestionId } from './dictationHistory';
 import { hashText } from './stableOptions';
@@ -18,7 +18,6 @@ const WEEK_OLD_UNREVIEWED_BONUS = 15;
 const CORRECT_ROUND_DISCOUNT = 8;
 const CORRECT_ROUND_LIMIT = 3;
 const RECENT_WINDOW_DAYS = 7;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 type ReviewState = Pick<AppState, 'wrongBook' | 'reviewTasks' | 'sessions' | 'activeSession' | 'dictationHistory' | 'learningRecords'>;
 
@@ -31,11 +30,6 @@ interface PracticeEvidence {
 function validPastTime(value: string, now: number): number | null {
   const time = Date.parse(value);
   return Number.isFinite(time) && time <= now ? time : null;
-}
-
-function localDayNumber(time: number): number {
-  const date = new Date(time);
-  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS;
 }
 
 function getRecentWindowStart(now: Date): number {
@@ -151,7 +145,7 @@ function getTaskEvidence(state: ReviewState, now: number): { taskIds: Set<number
 
 function isWeekOld(wrong: WrongItem, now: number): boolean {
   const lastWrongAt = validPastTime(wrong.lastWrongAt, now);
-  return lastWrongAt !== null && localDayNumber(now) - localDayNumber(lastWrongAt) >= RECENT_WINDOW_DAYS;
+  return lastWrongAt !== null && getLocalDayNumber(new Date(now)) - getLocalDayNumber(new Date(lastWrongAt)) >= RECENT_WINDOW_DAYS;
 }
 
 function focusWeight(
@@ -198,7 +192,8 @@ export function selectReviewQuestions(
     const wrong = wrongById.get(id);
     return dueIds.has(id) || Boolean(wrong && !taskIds.has(id) && isWeekOld(wrong, nowTime));
   };
-  const isOld = (question: Question) => question.tags.includes('archived-dictation') || seenIds.has(question.id);
+  const isOld = (question: Question) =>
+    question.tags.includes('archived-dictation') || question.tags.includes('textbook-review') || seenIds.has(question.id);
   const candidates = uniqueBank.filter((question) => {
     if (options.kind === 'weekly') {
       return isOld(question) || wrongById.has(question.id) || taskIds.has(question.id);
@@ -238,21 +233,4 @@ export function selectReviewQuestions(
   const chosenNormal = shuffleForDay(normal.slice(0, count - chosenFocus.length), now);
   const remaining = count - chosenFocus.length - chosenNormal.length;
   return [...chosenFocus, ...chosenNormal, ...focus.slice(chosenFocus.length, chosenFocus.length + remaining)];
-}
-
-// Picks the words reviewed longest ago (never-reviewed ones first) so a lesson larger than one round is fully covered over a few rounds.
-export function pickLeastRecentlyReviewed(
-  bank: Question[],
-  state: ReviewState,
-  options: { now?: Date; count?: number } = {},
-): Question[] {
-  const now = options.now ?? new Date();
-  const uniqueBank = [...new Map(bank.map((question) => [question.id, question])).values()];
-  const { lastReviewedAt } = collectPracticeEvidence(state, new Map(), now.getTime(), getRecentWindowStart(now));
-  const seedRank = new Map(pickDailyQuestions(uniqueBank, uniqueBank.length, now).map((question, index) => [question.id, index]));
-  const count = Math.min(Math.max(0, Math.floor(options.count ?? PRACTICE_SESSION_QUESTION_COUNT)), uniqueBank.length);
-  const leastRecent = uniqueBank
-    .sort((a, b) => (lastReviewedAt.get(a.id) ?? 0) - (lastReviewedAt.get(b.id) ?? 0) || seedRank.get(a.id)! - seedRank.get(b.id)!)
-    .slice(0, count);
-  return shuffleForDay(leastRecent, now);
 }

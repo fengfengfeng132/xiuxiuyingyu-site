@@ -1,5 +1,1112 @@
 [
   {
+    "id": 6,
+    "word": "cry",
+    "meaning": "哭",
+    "note": "cry 表示哭、流眼泪。",
+    "imageHint": "a child crying with tears on their cheeks",
+    "phonetic": "/kraɪ/",
+    "audioKey": "cry",
+    "spokenText": "cry",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "He cries when he is sad.",
+        "translation": "他难过时会哭。",
+        "audioKey": "cry-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "word": "drive",
+    "meaning": "开车",
+    "note": "drive 表示开车。",
+    "imageHint": "an adult driving a car with a seat belt on",
+    "phonetic": "/draɪv/",
+    "audioKey": "drive",
+    "spokenText": "drive",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "He drives to work.",
+        "translation": "他开车去上班。",
+        "audioKey": "drive-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "word": "funny",
+    "meaning": "有趣的",
+    "note": "funny 表示有趣、让人发笑。",
+    "imageHint": "a child making a funny face",
+    "phonetic": "/ˈfʌni/",
+    "audioKey": "funny",
+    "spokenText": "funny",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The dog looks funny.",
+        "translation": "这只狗看起来很滑稽。",
+        "audioKey": "funny-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "word": "hope",
+    "meaning": "希望",
+    "note": "hope 表示希望一件好事发生。",
+    "imageHint": "a child hoping for a sunny day while looking out a window",
+    "phonetic": "/hoʊp/",
+    "audioKey": "hope",
+    "spokenText": "hope",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "She hopes the sun comes out.",
+        "translation": "她希望太阳出来。",
+        "audioKey": "hope-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "word": "laugh",
+    "meaning": "笑",
+    "note": "laugh 表示笑出声。",
+    "imageHint": "children laughing together at a funny story",
+    "phonetic": "/læf/",
+    "audioKey": "laugh",
+    "spokenText": "laugh",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "Jan laughs a lot.",
+        "translation": "简经常笑。",
+        "audioKey": "laugh-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "word": "nice",
+    "meaning": "友好的",
+    "note": "nice 可以形容人友好，也可以表示很好。",
+    "imageHint": "a friendly child helping another child pick up books",
+    "phonetic": "/naɪs/",
+    "audioKey": "nice",
+    "spokenText": "nice",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "Mary is very nice.",
+        "translation": "玛丽很友好。",
+        "audioKey": "nice-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "word": "smile",
+    "meaning": "微笑",
+    "note": "smile 表示微笑。",
+    "imageHint": "a child with a warm smile",
+    "phonetic": "/smaɪl/",
+    "audioKey": "smile",
+    "spokenText": "smile",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "She always smiles.",
+        "translation": "她总是微笑。",
+        "audioKey": "smile-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "word": "strong",
+    "meaning": "强壮的",
+    "note": "strong 表示强壮、有力气。",
+    "imageHint": "a strong child showing arm muscles",
+    "phonetic": "/strɔːŋ/",
+    "audioKey": "strong",
+    "spokenText": "strong",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "My uncle is very strong.",
+        "translation": "我的叔叔很强壮。",
+        "audioKey": "strong-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "word": "student",
+    "meaning": "学生",
+    "note": "student 是学生。",
+    "imageHint": "a student reading a book at a classroom desk",
+    "phonetic": "/ˈstuːdənt/",
+    "audioKey": "student",
+    "spokenText": "student",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The student has many books.",
+        "translation": "这个学生有很多书。",
+        "audioKey": "student-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "word": "young",
+    "meaning": "年轻的",
+    "note": "young 表示年轻的、年纪小的。",
+    "imageHint": "a young child playing in a park",
+    "phonetic": "/jʌŋ/",
+    "audioKey": "young",
+    "spokenText": "young",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 1 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The young girl loves her grandma.",
+        "translation": "这个小女孩很爱她的奶奶。",
+        "audioKey": "young-1",
+        "source": "Unit 1 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 401,
+    "word": "big",
+    "meaning": "大的",
+    "note": "big 可以形容个头大的东西。",
+    "imageHint": "a large red apple beside a small green apple",
+    "phonetic": "/bɪɡ/",
+    "audioKey": "big",
+    "spokenText": "big",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "The red apple is big.",
+        "translation": "这个红苹果很大。",
+        "audioKey": "big-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 402,
+    "word": "boy",
+    "meaning": "男孩",
+    "note": "boy 指男孩子。",
+    "imageHint": "a ten-year-old boy smiling",
+    "phonetic": "/bɔɪ/",
+    "audioKey": "boy",
+    "spokenText": "boy",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "The boy is ten years old.",
+        "translation": "这个男孩十岁了。",
+        "audioKey": "boy-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 403,
+    "word": "child",
+    "meaning": "孩子",
+    "note": "一个孩子是 a child，多个孩子是 children。",
+    "imageHint": "a child playing in the sand",
+    "phonetic": "/tʃaɪld/",
+    "audioKey": "child",
+    "spokenText": "child",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "The child plays in the sand.",
+        "translation": "这个孩子在沙子里玩。",
+        "audioKey": "child-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 404,
+    "word": "have",
+    "meaning": "有",
+    "note": "have 表示拥有，和 he、she 或 it 一起用时写成 has。",
+    "imageHint": "a girl holding her pet cat",
+    "phonetic": "/hæv/",
+    "audioKey": "have",
+    "spokenText": "have",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "She has a cat.",
+        "translation": "她有一只猫。",
+        "audioKey": "have-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 405,
+    "word": "loud",
+    "meaning": "大声的",
+    "note": "loud 形容声音很大。",
+    "imageHint": "a child covering both ears beside a speaker",
+    "phonetic": "/laʊd/",
+    "audioKey": "loud",
+    "spokenText": "loud",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "The music is too loud.",
+        "translation": "音乐声太大了。",
+        "audioKey": "loud-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 406,
+    "word": "story",
+    "meaning": "故事",
+    "note": "story 是讲给别人听或写在书里的故事。",
+    "imageHint": "a parent reading a bedtime story to a child",
+    "phonetic": "/ˈstɔːri/",
+    "audioKey": "story",
+    "spokenText": "story",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "We read a story at bedtime.",
+        "translation": "我们在睡觉前读一个故事。",
+        "audioKey": "story-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 407,
+    "word": "swim",
+    "meaning": "游泳",
+    "note": "swim 是在水里游泳。",
+    "imageHint": "a child swimming in a pool",
+    "phonetic": "/swɪm/",
+    "audioKey": "swim",
+    "spokenText": "swim",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "He can swim.",
+        "translation": "他会游泳。",
+        "audioKey": "swim-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 408,
+    "word": "today",
+    "meaning": "今天",
+    "note": "today 指今天这一天。",
+    "imageHint": "a calendar with today's date circled",
+    "phonetic": "/təˈdeɪ/",
+    "audioKey": "today",
+    "spokenText": "today",
+    "partOfSpeech": "adv.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "What day is it today?",
+        "translation": "今天是星期几？",
+        "audioKey": "today-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 409,
+    "word": "watch",
+    "meaning": "观看",
+    "note": "watch 是花一段时间看，比如看电影或看比赛。",
+    "imageHint": "two children watching a movie",
+    "phonetic": "/wɑːtʃ/",
+    "audioKey": "watch",
+    "spokenText": "watch",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "They watch a movie.",
+        "translation": "他们看电影。",
+        "audioKey": "watch-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 410,
+    "word": "worry",
+    "meaning": "担心",
+    "note": "worry 表示心里放心不下。",
+    "imageHint": "a child looking worried before a test",
+    "phonetic": "/ˈwɜːri/",
+    "audioKey": "worry",
+    "spokenText": "worry",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 1 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "She always worries before a test.",
+        "translation": "她在考试前总是很担心。",
+        "audioKey": "worry-1",
+        "source": "Unit 1 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 501,
+    "word": "able",
+    "meaning": "有能力的",
+    "note": "be able to do something 表示有能力做某事。",
+    "imageHint": "a girl swimming across the pool on her own",
+    "phonetic": "/ˈeɪbəl/",
+    "audioKey": "able",
+    "spokenText": "able",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "She is able to swim.",
+        "translation": "她会游泳。",
+        "audioKey": "able-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 502,
+    "word": "alone",
+    "meaning": "独自的",
+    "note": "be alone 表示一个人待着。",
+    "imageHint": "a girl sitting by herself on a bench",
+    "phonetic": "/əˈloʊn/",
+    "audioKey": "alone",
+    "spokenText": "alone",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "She cries when she is alone.",
+        "translation": "她独自一人时会哭。",
+        "audioKey": "alone-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 503,
+    "word": "animal",
+    "meaning": "动物",
+    "note": "animal 指动物，比如狗、猫和猴子。",
+    "imageHint": "a boy watching an animal at the zoo",
+    "phonetic": "/ˈænɪməl/",
+    "audioKey": "animal",
+    "spokenText": "animal",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The boy watches the animal.",
+        "translation": "这个男孩看着那只动物。",
+        "audioKey": "animal-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 504,
+    "word": "become",
+    "meaning": "成为",
+    "note": "become 表示变成某种样子或成为某种人。",
+    "imageHint": "a child imagining becoming a teacher",
+    "phonetic": "/bɪˈkʌm/",
+    "audioKey": "become",
+    "spokenText": "become",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The child wants to become a teacher.",
+        "translation": "这个孩子想成为一名老师。",
+        "audioKey": "become-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 505,
+    "word": "call",
+    "meaning": "呼喊",
+    "note": "call 在这里指喊某人，比如喊一个人的名字。",
+    "imageHint": "a father calling his child's name",
+    "phonetic": "/kɔːl/",
+    "audioKey": "call",
+    "spokenText": "call",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "Dad calls my name.",
+        "translation": "爸爸喊我的名字。",
+        "audioKey": "call-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 506,
+    "word": "catch",
+    "meaning": "接住",
+    "note": "catch 可以表示用手接住飞来的东西。",
+    "imageHint": "a boy catching a ball with both hands",
+    "phonetic": "/kætʃ/",
+    "audioKey": "catch",
+    "spokenText": "catch",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "He catches the ball.",
+        "translation": "他接住了球。",
+        "audioKey": "catch-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 507,
+    "word": "country",
+    "meaning": "乡下",
+    "note": "in the country 表示在乡下。",
+    "imageHint": "a farmhouse surrounded by fields",
+    "phonetic": "/ˈkʌntri/",
+    "audioKey": "country",
+    "spokenText": "country",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The farm is in the country.",
+        "translation": "农场在乡下。",
+        "audioKey": "country-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 508,
+    "word": "monkey",
+    "meaning": "猴子",
+    "note": "monkey 是猴子。",
+    "imageHint": "a monkey sitting in a tree",
+    "phonetic": "/ˈmʌŋki/",
+    "audioKey": "monkey",
+    "spokenText": "monkey",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The monkey is in the tree.",
+        "translation": "猴子在树上。",
+        "audioKey": "monkey-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 509,
+    "word": "thin",
+    "meaning": "薄的",
+    "note": "thin 在这里形容物体的厚度小。",
+    "imageHint": "a thin laptop seen from the side",
+    "phonetic": "/θɪn/",
+    "audioKey": "thin",
+    "spokenText": "thin",
+    "partOfSpeech": "adj.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The laptop is thin.",
+        "translation": "这台笔记本电脑很薄。",
+        "audioKey": "thin-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 510,
+    "word": "word",
+    "meaning": "单词",
+    "note": "例如 cat 就是一个英语单词。",
+    "imageHint": "a notebook with words written on the page",
+    "phonetic": "/wɜːrd/",
+    "audioKey": "word",
+    "spokenText": "word",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "A story has many words.",
+        "translation": "一个故事里有很多单词。",
+        "audioKey": "word-1",
+        "source": "Unit 2 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "word": "baby",
+    "meaning": "婴儿",
+    "note": "baby 是刚出生不久的小宝宝。",
+    "imageHint": "a baby wrapped in a soft blanket",
+    "phonetic": "/ˈbeɪbi/",
+    "audioKey": "baby",
+    "spokenText": "baby",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "The baby cries a lot.",
+        "translation": "这个婴儿经常哭。",
+        "audioKey": "baby-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "word": "clean",
+    "meaning": "清理",
+    "note": "clean 表示把东西打扫干净。",
+    "imageHint": "a girl cleaning the floor with a mop",
+    "phonetic": "/kliːn/",
+    "audioKey": "clean",
+    "spokenText": "clean",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "She cleans the floor.",
+        "translation": "她打扫地板。",
+        "audioKey": "clean-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "word": "eat",
+    "meaning": "吃",
+    "note": "eat 表示吃东西。",
+    "imageHint": "children eating lunch together at a table",
+    "phonetic": "/iːt/",
+    "audioKey": "eat",
+    "spokenText": "eat",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 2 · Part B",
+      "Unit 2"
+    ],
+    "examples": [
+      {
+        "text": "The students eat lunch.",
+        "translation": "学生们吃午饭。",
+        "audioKey": "eat-1",
+        "source": "Unit 2 · Part B"
+      },
+      {
+        "text": "They eat together.",
+        "translation": "他们一起吃饭。",
+        "audioKey": "eat-2",
+        "source": "Unit 2"
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "word": "enjoy",
+    "meaning": "喜欢",
+    "note": "enjoy 表示喜欢做一件事，做的时候很开心。",
+    "imageHint": "a girl enjoying painting in art class",
+    "phonetic": "/ɪnˈdʒɔɪ/",
+    "audioKey": "enjoy",
+    "spokenText": "enjoy",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "She enjoys art class.",
+        "translation": "她喜欢美术课。",
+        "audioKey": "enjoy-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "word": "family",
+    "meaning": "家庭",
+    "note": "family 是爸爸、妈妈和其他家人组成的家庭。",
+    "imageHint": "a large happy family standing together",
+    "phonetic": "/ˈfæməli/",
+    "audioKey": "family",
+    "spokenText": "family",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "My family is big.",
+        "translation": "我家有很多人。",
+        "audioKey": "family-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "word": "fruit",
+    "meaning": "水果",
+    "note": "fruit 是苹果、香蕉这样的水果。",
+    "imageHint": "a bowl of colorful apples bananas and oranges",
+    "phonetic": "/fruːt/",
+    "audioKey": "fruit",
+    "spokenText": "fruit",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "She eats fruit every day.",
+        "translation": "她每天都吃水果。",
+        "audioKey": "fruit-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "word": "jump",
+    "meaning": "跳",
+    "note": "jump 表示双脚离开地面跳起来。",
+    "imageHint": "children jumping into a swimming pool",
+    "phonetic": "/dʒʌmp/",
+    "audioKey": "jump",
+    "spokenText": "jump",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "They jump into the water.",
+        "translation": "他们跳进水里。",
+        "audioKey": "jump-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "word": "kind",
+    "meaning": "种类",
+    "note": "这里的 kind 表示种类，比如不同种类的苹果。",
+    "imageHint": "different kinds of red green and yellow apples",
+    "phonetic": "/kaɪnd/",
+    "audioKey": "kind",
+    "spokenText": "kind",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "There are many kinds of apples.",
+        "translation": "苹果有很多种。",
+        "audioKey": "kind-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "word": "man",
+    "meaning": "男人",
+    "note": "man 表示成年男子。",
+    "imageHint": "a man laughing while reading a funny story",
+    "phonetic": "/mæn/",
+    "audioKey": "man",
+    "spokenText": "man",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "The man laughs at the funny story.",
+        "translation": "那个男人看了这个有趣的故事，笑了起来。",
+        "audioKey": "man-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "word": "parent",
+    "meaning": "父亲或母亲",
+    "note": "parent 指爸爸或妈妈，parents 指父母。",
+    "imageHint": "a mother and father smiling beside their child",
+    "phonetic": "/ˈperənt/",
+    "audioKey": "parent",
+    "spokenText": "parent",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 2 · Part B"
+    ],
+    "examples": [
+      {
+        "text": "Their parents are nice.",
+        "translation": "他们的父母很友好。",
+        "audioKey": "parent-1",
+        "source": "Unit 2 · Part B"
+      }
+    ]
+  },
+  {
+    "id": 201,
+    "word": "address",
+    "meaning": "地址",
+    "note": "address 是联系或寄信用的地址，email address 是电子邮箱地址。",
+    "imageHint": "an email address shown on a computer screen",
+    "phonetic": "/əˈdres/",
+    "audioKey": "address",
+    "spokenText": "address",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "My email address is fun54@yoohoo.com.",
+        "translation": "我的电子邮箱地址是 fun54@yoohoo.com。",
+        "audioKey": "address-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "word": "afternoon",
+    "meaning": "下午",
+    "note": "afternoon 是中午以后、傍晚以前的下午。",
+    "imageHint": "a man washing his car in the afternoon sunshine",
+    "phonetic": "/ˌæftərˈnuːn/",
+    "audioKey": "afternoon",
+    "spokenText": "afternoon",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "He cleans his car in the afternoon.",
+        "translation": "他在下午清洗汽车。",
+        "audioKey": "afternoon-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 203,
+    "word": "come",
+    "meaning": "来",
+    "note": "come 表示来到这里，come with me 表示跟我来。",
+    "imageHint": "a child inviting a friend to come along",
+    "phonetic": "/kʌm/",
+    "audioKey": "come",
+    "spokenText": "come",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "Please come with me.",
+        "translation": "请跟我来。",
+        "audioKey": "come-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 204,
+    "word": "home",
+    "meaning": "家",
+    "note": "home 是我们和家人一起生活的家。",
+    "imageHint": "a cozy family home with three bedrooms",
+    "phonetic": "/hoʊm/",
+    "audioKey": "home",
+    "spokenText": "home",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "Their home has three bedrooms.",
+        "translation": "他们的家有三间卧室。",
+        "audioKey": "home-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 205,
+    "word": "letter",
+    "meaning": "信",
+    "note": "这里的 letter 是写给别人的信，letters 表示多封信。",
+    "imageHint": "a girl writing a funny letter to her family",
+    "phonetic": "/ˈletər/",
+    "audioKey": "letter",
+    "spokenText": "letter",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "She often writes funny letters to her family.",
+        "translation": "她经常给家人写有趣的信。",
+        "audioKey": "letter-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 206,
+    "word": "lunch",
+    "meaning": "午饭",
+    "note": "lunch 是中午吃的午餐。",
+    "imageHint": "a girl eating a sandwich for lunch",
+    "phonetic": "/lʌntʃ/",
+    "audioKey": "lunch",
+    "spokenText": "lunch",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "She eats a sandwich for lunch every day.",
+        "translation": "她每天午餐都吃一个三明治。",
+        "audioKey": "lunch-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 207,
+    "word": "make",
+    "meaning": "做",
+    "note": "make 表示做出或制作一样东西，比如做馅饼。",
+    "imageHint": "parents making delicious pies together in a kitchen",
+    "phonetic": "/meɪk/",
+    "audioKey": "make",
+    "spokenText": "make",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "My parents make good pies.",
+        "translation": "我的父母做的馅饼很好吃。",
+        "audioKey": "make-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 208,
+    "word": "need",
+    "meaning": "需要",
+    "note": "need 表示需要，比如我们每天都需要水。",
+    "imageHint": "children drinking clean water from cups",
+    "phonetic": "/niːd/",
+    "audioKey": "need",
+    "spokenText": "need",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "We need water to live.",
+        "translation": "我们需要水才能生存。",
+        "audioKey": "need-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 209,
+    "word": "people",
+    "meaning": "人",
+    "note": "people 表示人们，many people 表示很多人。",
+    "imageHint": "many people gathered together in a park",
+    "phonetic": "/ˈpiːpəl/",
+    "audioKey": "people",
+    "spokenText": "people",
+    "partOfSpeech": "n.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "There are a lot of people here.",
+        "translation": "这里有很多人。",
+        "audioKey": "people-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
+    "id": 210,
+    "word": "start",
+    "meaning": "开始",
+    "note": "start 表示开始做一件事，比如开始跑步。",
+    "imageHint": "a man starting to run on a path",
+    "phonetic": "/stɑːrt/",
+    "audioKey": "start",
+    "spokenText": "start",
+    "partOfSpeech": "v.",
+    "sources": [
+      "Unit 3 · Part A"
+    ],
+    "examples": [
+      {
+        "text": "The man starts to run.",
+        "translation": "那个男人开始跑步。",
+        "audioKey": "start-1",
+        "source": "Unit 3 · Part A"
+      }
+    ]
+  },
+  {
     "id": 301,
     "word": "cook",
     "meaning": "烹饪",
@@ -230,144 +1337,6 @@
         "translation": "现在几点了？",
         "audioKey": "time-1",
         "source": "Unit 3 · Part B"
-      }
-    ]
-  },
-  {
-    "id": 311,
-    "word": "hamster",
-    "meaning": "仓鼠",
-    "note": "仓鼠是一种小动物，常把食物藏在腮帮子里。",
-    "imageHint": "a pet hamster running on a wheel",
-    "phonetic": "/ˈhæmstər/",
-    "audioKey": "hamster",
-    "spokenText": "hamster",
-    "partOfSpeech": "n.",
-    "sources": [
-      "宠物词汇"
-    ],
-    "examples": [
-      {
-        "text": "My hamster runs on its wheel.",
-        "translation": "我的仓鼠在跑轮上跑。",
-        "audioKey": "hamster-1",
-        "source": "补充例句"
-      }
-    ]
-  },
-  {
-    "id": 312,
-    "word": "goldfish",
-    "meaning": "金鱼",
-    "note": "一条金鱼、几条金鱼都可以用 goldfish。",
-    "imageHint": "three goldfish swimming in a tank",
-    "phonetic": "/ˈɡoʊldfɪʃ/",
-    "audioKey": "goldfish",
-    "spokenText": "goldfish",
-    "partOfSpeech": "n.",
-    "sources": [
-      "宠物词汇"
-    ],
-    "examples": [
-      {
-        "text": "Those are his goldfish.",
-        "translation": "那些是他的金鱼。",
-        "audioKey": "goldfish-1",
-        "source": "宠物词汇"
-      }
-    ]
-  },
-  {
-    "id": 313,
-    "word": "bird",
-    "meaning": "鸟",
-    "note": "鸟身上有羽毛，还有一对翅膀。",
-    "imageHint": "a small green bird perched on a branch",
-    "phonetic": "/bɜːrd/",
-    "audioKey": "bird",
-    "spokenText": "bird",
-    "partOfSpeech": "n.",
-    "sources": [
-      "宠物词汇"
-    ],
-    "examples": [
-      {
-        "text": "He has a bird.",
-        "translation": "他有一只鸟。",
-        "audioKey": "bird-1",
-        "source": "宠物词汇"
-      }
-    ]
-  },
-  {
-    "id": 314,
-    "word": "rabbit",
-    "meaning": "兔子",
-    "note": "兔子有两只长耳朵，喜欢蹦蹦跳跳。",
-    "imageHint": "a rabbit with long ears sitting in the grass",
-    "phonetic": "/ˈræbɪt/",
-    "audioKey": "rabbit",
-    "spokenText": "rabbit",
-    "partOfSpeech": "n.",
-    "sources": [
-      "宠物词汇"
-    ],
-    "examples": [
-      {
-        "text": "My rabbit has long ears.",
-        "translation": "我的兔子有长长的耳朵。",
-        "audioKey": "rabbit-1",
-        "source": "补充例句"
-      }
-    ]
-  },
-  {
-    "id": 315,
-    "word": "lizard",
-    "meaning": "蜥蜴",
-    "note": "蜥蜴的身上有鳞片，许多蜥蜴都有长尾巴。",
-    "imageHint": "a green lizard with a long tail on a tree",
-    "phonetic": "/ˈlɪzərd/",
-    "audioKey": "lizard",
-    "spokenText": "lizard",
-    "partOfSpeech": "n.",
-    "sources": [
-      "宠物词汇"
-    ],
-    "examples": [
-      {
-        "text": "Look at her lizard!",
-        "translation": "看她的蜥蜴！",
-        "audioKey": "lizard-1",
-        "source": "宠物词汇"
-      }
-    ]
-  },
-  {
-    "id": 316,
-    "word": "kitten",
-    "meaning": "小猫",
-    "note": "kitten 是还没长大的小猫。",
-    "imageHint": "a tiny kitten beside a girl",
-    "phonetic": "/ˈkɪtən/",
-    "audioKey": "kitten",
-    "spokenText": "kitten",
-    "partOfSpeech": "n.",
-    "sources": [
-      "宠物词汇"
-    ],
-    "examples": [
-      {
-        "text": "That’s her kitten.",
-        "translation": "那是她的小猫。",
-        "audioKey": "kitten-1",
-        "source": "宠物词汇"
-      },
-      {
-        "text": "Her kitten is small.",
-        "translation": "她的小猫个头很小。",
-        "audioKey": "kitten-2",
-        "source": "宠物词汇"
       }
     ]
   }

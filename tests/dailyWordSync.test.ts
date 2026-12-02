@@ -8,25 +8,29 @@ import { questionBank } from '../src/data/loadQuestionBank';
 import { fetchLocalUsAudioUrl, fetchLocalUsSlowAudioUrl } from '../src/lib/phonetic';
 
 const expectedWords = [
+  'cry', 'drive', 'funny', 'hope', 'laugh', 'nice', 'smile', 'strong', 'student', 'young',
+  'big', 'boy', 'child', 'have', 'loud', 'story', 'swim', 'today', 'watch', 'worry',
+  'able', 'alone', 'animal', 'become', 'call', 'catch', 'country', 'monkey', 'thin', 'word',
+  'baby', 'clean', 'eat', 'enjoy', 'family', 'fruit', 'jump', 'kind', 'man', 'parent',
+  'address', 'afternoon', 'come', 'home', 'letter', 'lunch', 'make', 'need', 'people', 'start',
   'cook', 'day', 'drink', 'front', 'great', 'play', 'see', 'send', 'small', 'time',
-  'hamster', 'goldfish', 'bird', 'rabbit', 'lizard', 'kitten',
 ];
 const expectedMeanings = [
+  '哭', '开车', '有趣的', '希望', '笑', '友好的', '微笑', '强壮的', '学生', '年轻的',
+  '大的', '男孩', '孩子', '有', '大声的', '故事', '游泳', '今天', '观看', '担心',
+  '有能力的', '独自的', '动物', '成为', '呼喊', '接住', '乡下', '猴子', '薄的', '单词',
+  '婴儿', '清理', '吃', '喜欢', '家庭', '水果', '跳', '种类', '男人', '父亲或母亲',
+  '地址', '下午', '来', '家', '信', '午饭', '做', '需要', '人', '开始',
   '烹饪', '天', '喝', '前面', '很棒的', '玩耍', '看到', '发送', '小的', '时间',
-  '仓鼠', '金鱼', '鸟', '兔子', '蜥蜴', '小猫',
 ];
 const expectedArchivedWords = [
-  'am', 'is', 'are', "isn't", "aren't", 'cry', 'drive', 'funny', 'hope', 'laugh',
-  'nice', 'smile', 'strong', 'student', 'young',
-  'baby', 'clean', 'eat', 'enjoy', 'family', 'fruit', 'jump', 'kind', 'man', 'parent',
+  'am', 'is', 'are', "isn't", "aren't",
   'elephant', 'tortoise', 'sad', 'lonely', 'scared', 'play', 'sleep',
-  'address', 'afternoon', 'come', 'home', 'letter', 'lunch', 'make', 'need', 'people', 'start',
+  'hamster', 'goldfish', 'bird', 'rabbit', 'lizard', 'kitten',
 ];
-const expectedArchivedIds = [
-  ...Array.from({ length: 15 }, (_, index) => index + 1),
-  ...Array.from({ length: 17 }, (_, index) => index + 101),
-  ...Array.from({ length: 10 }, (_, index) => index + 201),
-];
+const expectedArchivedIds = [1, 2, 3, 4, 5, 111, 112, 113, 114, 115, 116, 117, 311, 312, 313, 314, 315, 316];
+const expectedReviewIds = [6, 401, 501, 101, 201, 301].flatMap((first) =>
+  Array.from({ length: 10 }, (_, offset) => first + offset));
 const expectedAudioKeys = new Set([...expectedArchivedWords, ...expectedWords]);
 
 const testDir = dirname(fileURLToPath(import.meta.url));
@@ -78,7 +82,7 @@ function readWavDurationSeconds(relativePath: string): number {
 }
 
 describe('daily word sync', () => {
-  it('keeps both supplied word lists in textbook order', () => {
+  it('keeps all six supplied word lists in textbook order', () => {
     expect(dictationWords.map((item) => item.word)).toEqual(expectedWords);
     expect(dictationWords.map((item) => item.meaning)).toEqual(expectedMeanings);
   });
@@ -106,39 +110,44 @@ describe('daily word sync', () => {
     });
   });
 
-  it('moves all previous words into regular learning without reusing their saved question IDs', () => {
+  it('keeps archive and review questions available under their own saved IDs', () => {
     expect(archivedDictationWords.map((word) => word.word)).toEqual(expectedArchivedWords);
     expect(archivedLearningQuestions.map((question) => question.id)).toEqual(
       expectedArchivedIds.map((id) => 9000 + id),
     );
     expect(dailyLearningQuestions.map((question) => question.id)).toEqual(
-      expectedWords.map((_, index) => 9301 + index),
+      expectedReviewIds.map((id) => 9000 + id),
     );
     archivedLearningQuestions.forEach((question) => {
       expect(question.tags).toContain('archived-dictation');
       expect(question.tags).not.toContain('daily-dictation');
+    });
+    for (const question of [...archivedLearningQuestions, ...dailyLearningQuestions]) {
       expect(questionBank.find((item) => item.id === question.id)).toEqual(question);
       const matchingIds = questionBank.filter((item) => item.prompt === question.prompt).map((item) => item.id);
-      expect(matchingIds).toEqual(question.id === 9116 ? [9116, 9306] : [question.id]);
-    });
+      expect(matchingIds).toEqual(question.prompt === 'play' ? [9116, 9306] : [question.id]);
+    }
     expect(new Set(questionBank.map((question) => question.id)).size).toBe(questionBank.length);
   });
 
   it('preserves the original lesson choices and answer positions after archiving', () => {
-    expect(archivedLearningQuestions.find((question) => question.id === 9101)).toMatchObject({
+    expect(questionBank.find((question) => question.id === 9101)).toMatchObject({
       prompt: 'baby', options: ['婴儿', '清理', '吃', '喜欢'], answerIndex: 0,
     });
-    expect(archivedLearningQuestions.find((question) => question.id === 9102)).toMatchObject({
+    expect(questionBank.find((question) => question.id === 9102)).toMatchObject({
       prompt: 'clean', options: ['吃', '清理', '喜欢', '家庭'], answerIndex: 1,
     });
-    expect(archivedLearningQuestions.find((question) => question.id === 9117)).toMatchObject({
+    expect(questionBank.find((question) => question.id === 9117)).toMatchObject({
       prompt: 'sleep', options: ['睡觉', '婴儿', '清理', '吃'], answerIndex: 0,
     });
-    expect(archivedLearningQuestions.find((question) => question.id === 9015)).toMatchObject({
+    expect(questionBank.find((question) => question.id === 9015)).toMatchObject({
       prompt: 'young', options: ['是（和 I 连用）', '是（用于单数）', '年轻的', '是（和 you 或复数连用）'], answerIndex: 2,
     });
-    expect(archivedLearningQuestions.find((question) => question.id === 9210)).toMatchObject({
+    expect(questionBank.find((question) => question.id === 9210)).toMatchObject({
       prompt: 'start', options: ['地址', '开始', '下午', '来'], answerIndex: 1,
+    });
+    expect(questionBank.find((question) => question.id === 9310)).toMatchObject({
+      prompt: 'time', options: ['仓鼠', '时间', '金鱼', '鸟'], answerIndex: 1,
     });
   });
 
@@ -185,13 +194,6 @@ describe('daily word sync', () => {
 
       expect(slowSeconds, audioKey).toBeGreaterThan(normalSeconds * 1.1);
     });
-  });
-
-  it('shows the current dictation word count on the mode hub', () => {
-    const modeHubSource = readFileSync(resolve(projectRoot, 'src/pages/ModeHubPage.tsx'), 'utf8');
-
-    expect(modeHubSource).toContain('`今日 ${dictationWords.length} 词`');
-    expect(modeHubSource).not.toContain('今日 8 词');
   });
 
   it('renders the past-tense label in dictation and daily learning', () => {

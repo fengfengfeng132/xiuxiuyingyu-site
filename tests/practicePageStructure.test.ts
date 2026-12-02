@@ -13,6 +13,6 @@ describe("practice page structure", () => {
   it("does not advertise twenty-question practice rounds from the hub", () => {
     expect(modeHubSource).not.toContain("每日 20 题");
     expect(modeHubSource).not.toContain("今日 20 题");
-    expect(modeHubSource).toContain("每日 10 题");
+    expect(modeHubSource).toContain("错词巩固 10 题");
   });
 });

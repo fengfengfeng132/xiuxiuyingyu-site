@@ -1,26 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import { DAILY_LEARNING_QUESTION_ID_BASE } from '../src/data/dailyLearningQuestions';
-import { dictationWords } from '../src/data/dictationWords';
+import { dictationWords, textbookReviewWords } from '../src/data/dictationWords';
 import { questionBank } from '../src/data/loadQuestionBank';
 import { getDailyReviewQuestions, getDailyReviewWords } from '../src/lib/dailyReview';
 import { getSavedPracticeQuestionIds } from '../src/lib/practiceSession';
 import type { StudySession } from '../src/types/schema';
 
 describe('daily textbook review', () => {
-  it('covers all sixty words exactly once in any six consecutive calendar days, even across New Year', () => {
-    const pool = new Set(dictationWords.map((word) => word.id));
+  it('keeps the new lesson every day and covers the old textbook pool once per twelve days, even across New Year', () => {
+    const pool = new Set(textbookReviewWords.map((word) => word.id));
     expect(pool.size).toBe(60);
-    for (let start = 26; start <= 31; start += 1) {
+    expect(dictationWords).toHaveLength(10);
+    for (let start = 20; start <= 31; start += 1) {
       const seen = new Set<number>();
-      for (let day = start; day < start + 6; day += 1) {
+      for (let day = start; day < start + 12; day += 1) {
         const date = new Date(2026, 11, day);
         const words = getDailyReviewWords(date);
-        expect(words).toHaveLength(10);
-        const units = words.flatMap((word) => (word.sources ?? []).map((source) => source.split(' · ')[0]));
+        expect(words.slice(0, 10)).toEqual(dictationWords);
+        expect(new Set(words.map((word) => word.word)).size).toBe(15);
+        const oldWords = words.slice(10);
+        expect(oldWords).toHaveLength(5);
+        const units = oldWords.map((word) => word.sources?.[0].split(' · ')[0]);
         expect(units).toEqual(expect.arrayContaining(['Unit 1', 'Unit 2', 'Unit 3']));
         expect(getDailyReviewQuestions(date).map((question) => question.id))
           .toEqual(words.map((word) => DAILY_LEARNING_QUESTION_ID_BASE + word.id));
-        words.forEach((word) => seen.add(word.id));
+        oldWords.forEach((word) => seen.add(word.id));
       }
       expect(seen).toEqual(pool);
     }
@@ -30,7 +34,7 @@ describe('daily textbook review', () => {
     const today = getDailyReviewWords(new Date(2026, 11, 1, 0, 0, 0));
     expect(getDailyReviewWords(new Date(2026, 11, 1, 23, 59, 59))).toEqual(today);
     const tomorrow = getDailyReviewWords(new Date(2026, 11, 2, 0, 0, 0));
-    expect(tomorrow.some((word) => today.includes(word))).toBe(false);
+    expect(tomorrow.filter((word) => today.includes(word))).toEqual(dictationWords);
   });
 
   it('can restore an in-progress daily session from the previous pet lesson', () => {

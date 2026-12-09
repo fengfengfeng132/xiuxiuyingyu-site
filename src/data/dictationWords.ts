@@ -1,5 +1,6 @@
 import rawDictationWords from './dictationWords.json';
 import rawArchivedDictationWords from './archivedDictationWords.json';
+import rawTextbookReviewWords from './textbookReviewWords.json';
 import type { ExampleSentence } from '../types/schema';
 
 export type { ExampleSentence } from '../types/schema';
@@ -20,5 +21,6 @@ export interface DictationWord {
 }
 
 export const dictationWords: DictationWord[] = rawDictationWords;
-export const archivedDictationWords: DictationWord[] = rawArchivedDictationWords;
+export const textbookReviewWords: DictationWord[] = rawTextbookReviewWords;
+export const archivedDictationWords: DictationWord[] = [...rawArchivedDictationWords, ...textbookReviewWords];
 export const vocabularyWords: DictationWord[] = [...archivedDictationWords, ...dictationWords];

@@ -6,7 +6,7 @@ import { Card } from '../components/Card';
 import { ExampleSentences } from '../components/ExampleSentences';
 import { SpellingReview } from '../components/SpellingReview';
 import { DAILY_LEARNING_QUESTION_ID_BASE } from '../data/dailyLearningQuestions';
-import type { DictationWord } from '../data/dictationWords';
+import { dictationWords, type DictationWord } from '../data/dictationWords';
 import { questionBank } from '../data/loadQuestionBank';
 import {
   fetchUsPhonetic,
@@ -105,10 +105,12 @@ function buildSteps(words: DictationWord[]): DictationStep[] {
   return [...studySteps, ...listenChooseSteps, ...listenSpellSteps];
 }
 
-function getStageLabel(step: DictationStep): string {
-  if (step.type === 'study') return '第 1 轮 · 复习单词';
-  if (step.type === 'listenChoose') return '第 2 轮 · 听音辨义';
-  return '第 3 轮 · 听音拼写';
+function getStageLabels(step: DictationStep) {
+  if (step.type === 'listenChoose') return { chip: '辨义', title: '第 2 轮 · 听音辨义' };
+  if (step.type === 'listenSpell') return { chip: '拼写', title: '第 3 轮 · 听音拼写' };
+  return dictationWords.some((word) => word.id === step.word.id)
+    ? { chip: '新词', title: '第 1 轮 · 学习新词' }
+    : { chip: '复习', title: '第 1 轮 · 复习旧词' };
 }
 
 export function DictationPage() {
@@ -478,7 +480,7 @@ export function DictationPage() {
           </div>
         </section>
 
-        <Card className="card-tone-blue" title="本轮完成" subtitle={`已经完成这 ${roundWordCount} 个单词的复习、辨义和听写。`}>
+        <Card className="card-tone-blue" title="本轮完成" subtitle={`已经完成这 ${roundWordCount} 个单词的学习、辨义和听写。`}>
           <div className="stats-grid">
             <div className="stat-card stat-card-white">
               <span className="stat-label">学习单词</span>
@@ -580,6 +582,7 @@ export function DictationPage() {
   }
 
   const isStudyStep = currentStep.type === 'study';
+  const stage = getStageLabels(currentStep);
   const isChooseStep = currentStep.type === 'listenChoose';
   const isSpellStep = currentStep.type === 'listenSpell';
   const currentAnswer = answers.find((answer) => answer.stepId === currentStep.id);
@@ -641,7 +644,7 @@ export function DictationPage() {
 
       <section className="lesson-progress-card" aria-label={`学习进度 ${displayProgressCurrent}/${displayProgressTotal}`}>
         <div>
-          <span>{getStageLabel(currentStep)}</span>
+          <span>{stage.title}</span>
           <strong>
             {displayProgressCurrent} / {displayProgressTotal}
           </strong>
@@ -652,8 +655,8 @@ export function DictationPage() {
       </section>
 
       <section className="lesson-word-card">
-        <span className="lesson-new-chip">{isStudyStep ? '复习' : isChooseStep ? '辨义' : '拼写'}</span>
-        <p className="lesson-stage">{getStageLabel(currentStep)}</p>
+        <span className="lesson-new-chip">{stage.chip}</span>
+        <p className="lesson-stage">{stage.title}</p>
         <h1 className={isSpellStep && !hasSubmittedCurrentStep ? 'lesson-spell-title' : undefined} style={wordTitleStyle}>
           {wordCardTitle}
         </h1>

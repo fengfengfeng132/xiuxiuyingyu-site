@@ -5,7 +5,7 @@ import { getLocalDaySeed, PRACTICE_SESSION_QUESTION_COUNT } from './practiceUtil
 export const DAILY_QUESTION_GOAL = PRACTICE_SESSION_QUESTION_COUNT;
 export const DAILY_MINUTE_GOAL = 10;
 
-const TECHNICAL_TAGS = new Set(['vocab', 'vocab-qa', 'dialogue-qa', 'auto-generated', 'user-custom', 'daily-dictation', 'archived-dictation', 'textbook-review']);
+const TECHNICAL_TAGS = new Set(['vocab', 'vocab-qa', 'dialogue-qa', 'auto-generated', 'user-custom', 'daily-dictation', 'archived-dictation']);
 
 function isVocabulary(question: Question): boolean {
   return question.tags.includes('vocab') || question.tags.includes('vocab-qa');

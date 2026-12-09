@@ -22,10 +22,10 @@ afterEach(() => {
 });
 
 describe('learning entry statistics', () => {
-  it('shows today’s word count and the full review pool at both entry points', () => {
+  it('shows separate new and review counts at both entry points', () => {
     for (const page of [<HomePage />, <ModeHubPage />]) {
       const html = renderToStaticMarkup(<MemoryRouter>{page}</MemoryRouter>);
-      expect(html).toContain('今日 10 词 · 共 60 词');
+      expect(html).toContain('新词 10 个 · 复习 5 个');
       expect(html).toContain('今日课本复习');
     }
   });

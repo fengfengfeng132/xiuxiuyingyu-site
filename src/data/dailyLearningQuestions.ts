@@ -39,7 +39,7 @@ function indexLessonChoices(words: DictationWord[]) {
 
 const lessonChoices = indexLessonChoices(vocabularyWords);
 
-function buildLearningQuestions(words: DictationWord[], ...lessonTags: string[]): Question[] {
+function buildLearningQuestions(words: DictationWord[], lessonTag: string): Question[] {
   return words.map((word): Question => {
     const choices = lessonChoices.get(word.id);
     if (!choices) throw new Error(`Missing original lesson choices for word ${word.id}`);
@@ -54,7 +54,7 @@ function buildLearningQuestions(words: DictationWord[], ...lessonTags: string[])
       stem: `选择与 "${labeledWord}" 对应的中文意思`,
       ...choices,
       explanation: `${word.word} ${word.meaning}${word.grammarLabel ? `（${word.grammarLabel}）` : ''}`,
-      tags: ['vocab', ...lessonTags, 'user-custom', 'vocab-qa', ...(word.grammarLabel ? ['past-tense'] : [])],
+      tags: ['vocab', lessonTag, 'user-custom', 'vocab-qa', ...(word.grammarLabel ? ['past-tense'] : [])],
       audioText: word.word,
       audioKey: word.audioKey,
       phonetic: word.phonetic,
@@ -66,5 +66,5 @@ function buildLearningQuestions(words: DictationWord[], ...lessonTags: string[])
   });
 }
 
-export const dailyLearningQuestions = buildLearningQuestions(dictationWords, 'daily-dictation', 'textbook-review');
+export const dailyLearningQuestions = buildLearningQuestions(dictationWords, 'daily-dictation');
 export const archivedLearningQuestions = buildLearningQuestions(archivedDictationWords, 'archived-dictation');

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { dailyLearningQuestions } from '../src/data/dailyLearningQuestions';
-import { archivedDictationWords, dictationWords, vocabularyWords } from '../src/data/dictationWords';
+import { archivedLearningQuestions, dailyLearningQuestions } from '../src/data/dailyLearningQuestions';
+import { archivedDictationWords, dictationWords, textbookReviewWords, vocabularyWords } from '../src/data/dictationWords';
 import { parseQuestionBank } from '../src/schema/questionBankSchema';
 
 const unit1PartASentences = [
@@ -57,7 +57,7 @@ const archivedTextbookSentences = [
   'They sleep in the bedroom.',
 ];
 
-const partBSentences = [
+const unit3PartBSentences = [
   'Dad cooks dinner for us.',
   'Which day do you have art class?',
   'What kind of juice do you want to drink?',
@@ -70,22 +70,36 @@ const partBSentences = [
   'What time is it now?',
 ];
 
+const unit4PartASentences = [
+  'He needs to write the letter again.',
+  'The fruit is bad.',
+  'She buys a small gift.',
+  'Some people cry at the end of a movie.',
+  'He finds his lunch in the bag.',
+  'He plays baseball with his friends in the afternoon.',
+  'Please say your address again.',
+  'The teacher speaks to the student.',
+  'She likes to eat sweet snacks.',
+  'Is it true that you have a monkey?',
+];
+
 describe('textbook lesson examples', () => {
   it.each([
     ['Unit 1 · Part A', unit1PartASentences],
     ['Unit 1 · Part B', unit1PartBSentences],
     ['Unit 2 · Part A', unit2PartASentences],
     ['Unit 3 · Part A', unit3PartASentences],
+    ['Unit 4 · Part A', unit4PartASentences],
   ] as const)('keeps the ten printed examples and audio keys for %s', (source, sentences) => {
-    const words = dictationWords.filter((word) => word.sources?.includes(source));
+    const words = vocabularyWords.filter((word) => word.sources?.includes(source));
     expect(words.map((word) => word.examples?.[0].text)).toEqual(sentences);
     expect(words.map((word) => word.examples?.[0].audioKey)).toEqual(words.map((word) => `${word.word}-1`));
   });
 
-  it('matches each Part B word to the printed example', () => {
-    const partBWords = dictationWords.filter((word) => word.sources?.includes('Unit 3 · Part B'));
+  it('matches each Unit 3 Part B word to the printed example', () => {
+    const partBWords = textbookReviewWords.filter((word) => word.sources?.includes('Unit 3 · Part B'));
     expect(partBWords.map((word) => word.examples?.filter((example) => example.source === 'Unit 3 · Part B')
-      .map((example) => example.text))).toEqual(partBSentences.map((text) => [text]));
+      .map((example) => example.text))).toEqual(unit3PartBSentences.map((text) => [text]));
   });
 
   it('keeps the pet passage sentences with their words and identifies the two supplemental examples', () => {
@@ -110,7 +124,7 @@ describe('textbook lesson examples', () => {
 
   it('keeps both lessons of play on their own sentence recordings', () => {
     const oldPlay = archivedDictationWords.find((word) => word.id === 116);
-    const newPlay = dictationWords.find((word) => word.id === 306);
+    const newPlay = textbookReviewWords.find((word) => word.id === 306);
     expect(oldPlay?.audioKey).toBe('play');
     expect(newPlay?.audioKey).toBe('play');
     expect(oldPlay?.examples?.map((example) => example.audioKey)).toEqual(['play-1']);
@@ -127,8 +141,8 @@ describe('textbook lesson examples', () => {
     expect(previousLesson.find((word) => word.word === 'eat')?.examples).toHaveLength(2);
   });
 
-  it('provides bilingual examples and the textbook part of speech for every new word', () => {
-    dictationWords.forEach((word, index) => {
+  it('provides bilingual examples and the textbook part of speech for new and review words', () => {
+    [...textbookReviewWords, ...dictationWords].forEach((word, index) => {
       expect(word.examples?.length, word.word).toBeGreaterThan(0);
       const page = `Unit ${Math.floor(index / 20) + 1} · Part ${index % 20 < 10 ? 'A' : 'B'}`;
       expect(word.examples?.[0].source, word.word).toBe(page);
@@ -139,14 +153,17 @@ describe('textbook lesson examples', () => {
         expect([...(word.sources ?? []), '补充例句']).toContain(example.source);
       });
     });
-    expect(dictationWords.find((word) => word.word === 'front')?.partOfSpeech).toBe('n.');
-    expect(dictationWords.find((word) => word.word === 'today')?.partOfSpeech).toBe('adv.');
-    expect(dictationWords.find((word) => word.word === 'cook')?.phonetic).toBe('/kʊk/');
+    expect(dictationWords.map((word) => word.partOfSpeech)).toEqual([
+      'adv.', 'adj.', 'v.', 'n.', 'v.', 'n.', 'v.', 'v.', 'adj.', 'adj.',
+    ]);
+    expect(textbookReviewWords.find((word) => word.word === 'front')?.partOfSpeech).toBe('n.');
+    expect(textbookReviewWords.find((word) => word.word === 'today')?.partOfSpeech).toBe('adv.');
+    expect(textbookReviewWords.find((word) => word.word === 'cook')?.phonetic).toBe('/kʊk/');
   });
 
   it('shares each sentence, translation and audio key with regular learning', () => {
-    dailyLearningQuestions.forEach((question, index) => {
-      const word = dictationWords[index];
+    [...archivedLearningQuestions, ...dailyLearningQuestions].forEach((question, index) => {
+      const word = vocabularyWords[index];
       expect(question.examples).toEqual(word.examples);
       expect(question.partOfSpeech).toBe(word.partOfSpeech);
       expect(question.sources).toEqual(word.sources);

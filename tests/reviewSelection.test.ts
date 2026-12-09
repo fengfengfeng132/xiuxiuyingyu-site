@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { archivedLearningQuestions, dailyLearningQuestions } from '../src/data/dailyLearningQuestions';
 import { selectReviewQuestions, type ReviewKind } from '../src/lib/reviewSelection';
 import type { LearningRecords, Question, QuestionLearningRecord, ReviewTask, StudySession, WrongItem } from '../src/types/schema';
 
@@ -64,10 +65,10 @@ function deepFreeze<T>(value: T): T {
 }
 
 describe('review selection', () => {
-  it('treats textbook revision words as previously learned even on a new device', () => {
-    const textbook = { ...question(1, false), tags: ['vocab', 'textbook-review'] };
-    const unseen = question(2, false);
-    expect(ids(selectReviewQuestions([textbook, unseen], state(), { kind: 'weekly', now: NOW }))).toEqual([1]);
+  it('offers previous textbook words for weekly review before a child has practiced the new lesson', () => {
+    const previous = archivedLearningQuestions.find((item) => item.prompt === 'cry')!;
+    const selected = selectReviewQuestions([previous, ...dailyLearningQuestions], state(), { kind: 'weekly', now: NOW });
+    expect(ids(selected)).toEqual([previous.id]);
   });
 
   it.each<ReviewKind>(['daily', 'weekly', 'wrongFirst', 'spaced'])('always includes the sole wrong word in an 18-question %s pool', (kind) => {

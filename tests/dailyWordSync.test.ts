@@ -3,11 +3,17 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { archivedLearningQuestions, dailyLearningQuestions } from '../src/data/dailyLearningQuestions';
-import { archivedDictationWords, dictationWords } from '../src/data/dictationWords';
+import { archivedDictationWords, dictationWords, textbookReviewWords, vocabularyWords } from '../src/data/dictationWords';
 import { questionBank } from '../src/data/loadQuestionBank';
 import { fetchLocalUsAudioUrl, fetchLocalUsSlowAudioUrl } from '../src/lib/phonetic';
 
 const expectedWords = [
+  'again', 'bad', 'buy', 'end', 'find', 'friend', 'say', 'speak', 'sweet', 'true',
+];
+const expectedMeanings = [
+  '再次', '坏的', '买', '结尾', '找到', '朋友', '说出', '讲话', '甜的', '真的',
+];
+const expectedReviewWords = [
   'cry', 'drive', 'funny', 'hope', 'laugh', 'nice', 'smile', 'strong', 'student', 'young',
   'big', 'boy', 'child', 'have', 'loud', 'story', 'swim', 'today', 'watch', 'worry',
   'able', 'alone', 'animal', 'become', 'call', 'catch', 'country', 'monkey', 'thin', 'word',
@@ -15,7 +21,7 @@ const expectedWords = [
   'address', 'afternoon', 'come', 'home', 'letter', 'lunch', 'make', 'need', 'people', 'start',
   'cook', 'day', 'drink', 'front', 'great', 'play', 'see', 'send', 'small', 'time',
 ];
-const expectedMeanings = [
+const expectedReviewMeanings = [
   '哭', '开车', '有趣的', '希望', '笑', '友好的', '微笑', '强壮的', '学生', '年轻的',
   '大的', '男孩', '孩子', '有', '大声的', '故事', '游泳', '今天', '观看', '担心',
   '有能力的', '独自的', '动物', '成为', '呼喊', '接住', '乡下', '猴子', '薄的', '单词',
@@ -27,10 +33,15 @@ const expectedArchivedWords = [
   'am', 'is', 'are', "isn't", "aren't",
   'elephant', 'tortoise', 'sad', 'lonely', 'scared', 'play', 'sleep',
   'hamster', 'goldfish', 'bird', 'rabbit', 'lizard', 'kitten',
+  ...expectedReviewWords,
 ];
-const expectedArchivedIds = [1, 2, 3, 4, 5, 111, 112, 113, 114, 115, 116, 117, 311, 312, 313, 314, 315, 316];
 const expectedReviewIds = [6, 401, 501, 101, 201, 301].flatMap((first) =>
   Array.from({ length: 10 }, (_, offset) => first + offset));
+const expectedArchivedIds = [
+  1, 2, 3, 4, 5, 111, 112, 113, 114, 115, 116, 117, 311, 312, 313, 314, 315, 316,
+  ...expectedReviewIds,
+];
+const expectedDailyIds = Array.from({ length: 10 }, (_, offset) => 601 + offset);
 const expectedAudioKeys = new Set([...expectedArchivedWords, ...expectedWords]);
 
 const testDir = dirname(fileURLToPath(import.meta.url));
@@ -82,9 +93,13 @@ function readWavDurationSeconds(relativePath: string): number {
 }
 
 describe('daily word sync', () => {
-  it('keeps all six supplied word lists in textbook order', () => {
+  it('keeps Unit 4 Part A separate from the six previous textbook pages', () => {
     expect(dictationWords.map((item) => item.word)).toEqual(expectedWords);
     expect(dictationWords.map((item) => item.meaning)).toEqual(expectedMeanings);
+    expect(dictationWords.map((item) => item.id)).toEqual(expectedDailyIds);
+    expect(textbookReviewWords.map((item) => item.word)).toEqual(expectedReviewWords);
+    expect(textbookReviewWords.map((item) => item.meaning)).toEqual(expectedReviewMeanings);
+    expect(textbookReviewWords.map((item) => item.id)).toEqual(expectedReviewIds);
   });
 
   it('reuses the same entries in daily learning questions', () => {
@@ -102,11 +117,15 @@ describe('daily word sync', () => {
     });
   });
 
-  it('gives every daily question four distinct choices and the matching answer', () => {
-    dailyLearningQuestions.forEach((question, index) => {
+  it('gives every lesson question four distinct choices and the matching answer and audio', () => {
+    [...archivedLearningQuestions, ...dailyLearningQuestions].forEach((question, index) => {
+      const word = vocabularyWords[index];
       expect(new Set(question.options).size).toBe(4);
-      expect(question.options?.[question.answerIndex ?? -1]).toBe(expectedMeanings[index]);
-      expect(question.phonetic).toBe(dictationWords[index].phonetic);
+      expect(question.options[question.answerIndex]).toBe(word.meaning);
+      expect(question.prompt).toBe(word.word);
+      expect(question.audioText).toBe(word.word);
+      expect(question.audioKey).toBe(word.audioKey);
+      expect(question.phonetic).toBe(word.phonetic);
     });
   });
 
@@ -116,8 +135,13 @@ describe('daily word sync', () => {
       expectedArchivedIds.map((id) => 9000 + id),
     );
     expect(dailyLearningQuestions.map((question) => question.id)).toEqual(
-      expectedReviewIds.map((id) => 9000 + id),
+      expectedDailyIds.map((id) => 9000 + id),
     );
+    dailyLearningQuestions.forEach((question) => {
+      expect(question.tags).toContain('daily-dictation');
+      expect(question.tags).not.toContain('textbook-review');
+      expect(question.tags).not.toContain('archived-dictation');
+    });
     archivedLearningQuestions.forEach((question) => {
       expect(question.tags).toContain('archived-dictation');
       expect(question.tags).not.toContain('daily-dictation');

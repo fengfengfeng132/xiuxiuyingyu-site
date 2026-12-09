@@ -93,7 +93,7 @@ export function ModeHubPage() {
   const routeSteps = [
     {
       title: '今日课本复习',
-      desc: '和今天的听写练同一组词',
+      desc: dailyReviewDescription,
       meta: `${statistics.todayMinutes}/${DAILY_MINUTE_GOAL} 分钟`,
       icon: '/images/ui-ipad/clock.png',
       query: 'mode=all&train=today10',

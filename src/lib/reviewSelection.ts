@@ -192,8 +192,7 @@ export function selectReviewQuestions(
     const wrong = wrongById.get(id);
     return dueIds.has(id) || Boolean(wrong && !taskIds.has(id) && isWeekOld(wrong, nowTime));
   };
-  const isOld = (question: Question) =>
-    question.tags.includes('archived-dictation') || question.tags.includes('textbook-review') || seenIds.has(question.id);
+  const isOld = (question: Question) => question.tags.includes('archived-dictation') || seenIds.has(question.id);
   const candidates = uniqueBank.filter((question) => {
     if (options.kind === 'weekly') {
       return isOld(question) || wrongById.has(question.id) || taskIds.has(question.id);
@@ -220,7 +219,7 @@ export function selectReviewQuestions(
     return score(b) - score(a) || compareSeed(a, b);
   });
   const normal = candidates.filter((question) => !isPendingWrong(question.id)).sort((a, b) => {
-    // 每日 10 题 keeps archived lessons ahead of other studied words; the other review entries treat every old word alike.
+    // 错词巩固 gives archived lessons priority over other studied words.
     const archivedPriority = options.kind === 'daily' ? 2 : 1;
     const priority = (question: Question) => question.tags.includes('archived-dictation') ? archivedPriority : isOld(question) ? 1 : 0;
     // Within a tier the word reviewed longest ago goes first (never-reviewed ones before all), so old words take
